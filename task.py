@@ -313,3 +313,19 @@ class WorkflowLine(sequence_ordered(), ModelSQL, ModelView):
     workflow = fields.Many2One('project.work.workflow', 'Workflow',
         required=True)
     status = fields.Many2One('project.work.status', 'Status', required=True)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.workflow:
+            parts.append(self.workflow.rec_name)
+        if self.status:
+            parts.append(self.status.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('workflow.rec_name', *clause[1:]),
+            ('status.rec_name', *clause[1:]),
+            ]
