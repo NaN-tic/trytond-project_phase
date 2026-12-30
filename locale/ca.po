@@ -108,3 +108,15 @@ msgstr "Flux de treball del projecte"
 msgctxt "model:project.work.workflow.line,name:"
 msgid "Project Workflow Line"
 msgstr "Línia de flux de treball del projecte"
+
+msgctxt "model:project.work.status-project.work.tracker,string:"
+msgid "Project Work Status - Project Work Tracker"
+msgstr "Estat del treball - Tracker"
+
+msgctxt "model:project.work.workflow,string:"
+msgid "Project Work Workflow"
+msgstr "Flux de treball del projecte"
+
+msgctxt "model:project.work.workflow.line,string:"
+msgid "Project Work Workflow Line"
+msgstr "Línia de flux de treball del projecte"
